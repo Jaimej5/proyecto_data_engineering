@@ -1,0 +1,11 @@
+asset,status,scope,org_information
+AF001,Production,Owner,Santander
+AF002,Production,Owner,Santander
+AF003,Production,Owner,
+AF004,Development,Owner,Santander
+AF005,Disuse/Inactive,Owner,Santander
+AF006,Production,User,Santander
+AF007,Production,Owner,
+AF008,Disuse/Inactive,Owner,Santander
+AF009,Production,Owner,Santander
+AF010,Development,Owner,
