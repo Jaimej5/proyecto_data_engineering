@@ -215,3 +215,5 @@ print("\n=== FICHEROS GENERADOS ===")
 print(f"TXT:   {ruta_salida_txt}")
 print(f"CSV:   {ruta_salida_csv}")
 print(f"Excel: {ruta_salida_excel}")
+
+#prueba
