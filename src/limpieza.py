@@ -385,3 +385,5 @@ print("\n=== FICHEROS GENERADOS ===")
 print(f"Dataset limpio CSV:   {ruta_validos_csv}")
 print(f"Dataset limpio Excel: {ruta_validos_excel}")
 print(f"Errores de calidad:   {ruta_errores}")
+
+#prueba
