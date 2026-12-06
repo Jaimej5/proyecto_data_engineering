@@ -11,8 +11,7 @@ import pandas as pd     # para leer el CSV como tabla
 
 # ════════════════════════════════════════════════════════════
 # EXCEPCIONES PROPIAS
-# Creamos NUESTROS PROPIOS tipos de error, igual que existen
-# FileNotFoundError o KeyError, pero con nombres que significan algo para nuestro pipeline.
+# Creamos NUESTROS PROPIOS tipos de error, igual que existen FileNotFoundError o KeyError, pero con nombres que significan algo para nuestro pipeline. FIJATE EN LA JERARQUIA
 # ════════════════════════════════════════════════════════════
 
 class PipelineError(Exception):
@@ -133,7 +132,7 @@ def main() -> int:
         # Solo se llega aquí si NADA ha fallado. Por eso el log ya no miente.
         return 0
 
-    except PipelineError as e:
+    except PipelineError as e: # OJO!!!!
         # Atrapa NUESTROS errores (PipelineError y toda su familia: DataQualityError).
         # Ya llevan un mensaje claro, así que basta con escribirlo.
         log.error("Pipeline detenido: %s", e)
@@ -141,7 +140,7 @@ def main() -> int:
         #     "Faltan columnas obligatorias: ['fecha_alta']"
         return 1
 
-    except Exception:
+    except Exception: # OJO!!!!
         # Atrapa CUALQUIER OTRO error que no hayamos previsto
         # (un fallo de programación, una división entre 0...).
         log.exception("Error inesperado")

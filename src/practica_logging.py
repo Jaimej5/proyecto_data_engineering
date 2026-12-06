@@ -46,7 +46,7 @@ CARPETA_LOGS.mkdir(exist_ok=True)
 
 logging.basicConfig(
 
-    level=logging.DEBUG, #   DEBUG=10  INFO=20  WARNING=30  ERROR=40  CRITICAL=50
+    level=logging.INFO, #   DEBUG=10  INFO=20  WARNING=30  ERROR=40  CRITICAL=50
     
     format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
     # Línea 10. PLANTILLA de cada línea del log. Cada %(...)s es un hueco
@@ -97,7 +97,7 @@ log.error("Esto es ERROR")
 
 df = pd.read_csv(RAIZ / "data" / "input" / "activos_sucios.csv")
 # Lee el CSV y lo guarda en un DataFrame (una tabla) llamado df.
-log.debug("Columnas: %s", list(df.columns))
+log.debug("Columnas: %s", list(df.columns)) # no sale por el nivel
 
 log.info("Leído activos_sucios.csv: %d filas, %d columnas", *df.shape) # %d es con shape, que muestra las filas y columnas del DataFrame respectivamente. El * es para desempaquetar (x, y) y darle 2 valores en vez de 1 tupla
 #log.info("... %d filas, %d columnas", df.shape[0], df.shape[1])
