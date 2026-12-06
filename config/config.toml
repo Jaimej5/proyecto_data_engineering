@@ -1,7 +1,7 @@
 # Configuración del pipeline de activos
 
 [general]
-nivel_log = "DEBUG"
+nivel_log = "INFO"
 
 [rutas]
 activos = "data/input/activos_sucios.csv"
@@ -11,4 +11,5 @@ salida = "data/output"
 [reglas]
 estados_validos = ["production", "development", "disuse/inactive"]
 scopes_validos = ["owner", "not owner"]
-columnas_obligatorias = ["asset", "status", "scope", "score"]
+columnas_obligatorias = ["asset", "status", "scope", "org_information", "critical", "score"]
+umbral_score = 90
