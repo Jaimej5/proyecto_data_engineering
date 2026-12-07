@@ -1,0 +1,9 @@
+id_incidencia,asset,prioridad,estado
+INC001,AF001,alta,abierta
+INC002,AF001,media,cerrada
+INC003,AF002,baja,cerrada
+INC004,AF003,alta,abierta
+INC005,AF003,alta,abierta
+INC006,AF003,media,cerrada
+INC007,AF006,media,abierta
+INC008,AF050,alta,abierta
