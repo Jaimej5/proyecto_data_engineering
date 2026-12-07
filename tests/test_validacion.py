@@ -21,6 +21,7 @@ FILA_BUENA = {
     "org_information": "Org A",
     "critical": "Yes",
     "score": "95",
+    "fecha_alta": "2024-03-15",
 }
 
 
@@ -55,6 +56,7 @@ def test_espacios_y_mayusculas_no_invalidan():
         ({"score": "150"}, "score fuera de rango"),
         ({"critical": "Si"}, "critical no válido"),
         ({"org_information": None}, "org_information no informado"),
+        ({"fecha_alta": None}, "fecha de alta no válida o no informada"),
     ],
 )
 def test_cada_regla_rechaza_con_su_motivo(cambios, motivo):

@@ -11,6 +11,6 @@ salida = "data/output"
 [reglas]
 estados_validos = ["production", "development", "disuse/inactive"]
 scopes_validos = ["owner", "not owner"]
-columnas_obligatorias = ["asset", "status", "scope", "org_information", "critical", "score"]
+columnas_obligatorias = ["asset", "status", "scope", "org_information", "critical", "score", "fecha_alta"]
 columnas_organizaciones = ["asset", "area"]
 umbral_score = 90

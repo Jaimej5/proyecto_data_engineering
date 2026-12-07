@@ -1,11 +1,11 @@
-asset,status,scope,org_information,critical,score
-AF001,Production,Owner,Santander,Yes,97.5
-AF002, production ,Owner,Santander,No,92
-AF003,Production,Owner,,Yes,88.5
-AF004,Development,Owner,Santander,No,ERROR
-AF005,Disuse/Inactive,Owner,Santander,Yes,95
-AF006,Production,Not Owner,Santander,No,84
-AF007,Production,Owner,,Yes,
-AF008,Disuse/Inactive, owner ,Santander,Yes,91.5
-AF009,,Owner,Santander,No,89
-AF009,,Owner,Santander,No,89
+asset,status,scope,org_information,critical,score,fecha_alta
+AF001,Production,Owner,Santander,Yes,97.5,2024-03-15
+AF002, production ,Owner,Santander,No,92,2024-03-16
+AF003,Production,Owner,,Yes,88.5,2024-03-17
+AF004,Development,Owner,Santander,No,ERROR,2024-03-18
+AF005,Disuse/Inactive,Owner,Santander,Yes,95,2024-03-19
+AF006,Production,Not Owner,Santander,No,84,2024-03-40
+AF007,Production,Owner,,Yes,,2024-03-21
+AF008,Disuse/Inactive, owner ,Santander,Yes,91.5,2024-03-25
+AF009,,Owner,Santander,No,89,2024-03-23
+AF009,,Owner,Santander,No,89,2024-03-23

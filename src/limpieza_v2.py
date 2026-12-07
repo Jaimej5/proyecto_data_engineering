@@ -62,6 +62,13 @@ def limpiar(df: pd.DataFrame) -> pd.DataFrame:
 
     df["critical"] = df["critical"].map({"Yes": True, "No": False}) # | 2.3
 
+    fecha_nula_antes = df["fecha_alta"].isna().sum()
+    df["fecha_alta"] = pd.to_datetime(df["fecha_alta"], errors="coerce")                    
+    fechas_no_numericas = df["fecha_alta"].isna().sum() - fecha_nula_antes                        
+    if fechas_no_numericas > 0:                                                              
+        log.warning("Fecha alta: %d valores no válidos convertidos a nulo", fechas_no_numericas)
+
+
     filas_antes = len(df)                                           # | 2.4
     df = df.drop_duplicates()                                       # |
     duplicados = filas_antes - len(df)                              # |
@@ -174,6 +181,8 @@ def construir_reglas(cfg: dict) -> list:
         #   AF003 → production ✓ owner ✓ vacío ✓ → True
         #   AF007 → production ✓ owner ✓ vacío ✓ → True
         #   resto → falla al menos una de las tres → False
+        ("fecha de alta no válida o no informada",
+         lambda d: d["fecha_alta"].isna()),
     ]
 
 

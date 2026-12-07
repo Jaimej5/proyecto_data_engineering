@@ -4,7 +4,7 @@ setlocal
 cd /d "%~dp0"
 
 echo =====================================
-echo PROYECTO DATA ENGINEERING
+echo PIPELINE DE ACTIVOS
 echo =====================================
 echo.
 
@@ -33,21 +33,35 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 echo.
-echo Ejecutando main.py...
+echo [1/2] Ejecutando tests...
 echo.
 
-".venv\Scripts\python.exe" src\main.py
+".venv\Scripts\python.exe" -m pytest -q
 
 if errorlevel 1 (
     echo.
-    echo ERROR: main.py ha terminado con errores.
+    echo ERROR: Hay tests fallando. El pipeline NO se ejecuta.
     pause
     exit /b 1
 )
 
 echo.
-echo =====================================
-echo EJECUCION FINALIZADA CORRECTAMENTE
-echo =====================================
+echo [2/2] Ejecutando pipeline...
+echo.
+
+".venv\Scripts\python.exe" src\pipeline.py
+set CODIGO=%errorlevel%
+
+echo.
+if %CODIGO%==0 (
+    echo =====================================
+    echo EJECUCION FINALIZADA CORRECTAMENTE
+    echo =====================================
+) else if %CODIGO%==1 (
+    echo ERROR CONTROLADO: revisa logs\pipeline.log
+) else (
+    echo ERROR INESPERADO: revisa el traceback en logs\pipeline.log
+)
 
 pause
+exit /b %CODIGO%
