@@ -1,0 +1,11 @@
+asset,status,score,fecha_carga
+AF001,production,95.0,2024-10-01
+AF001,production,97.5,2024-11-01
+AF002,production,90.0,2024-10-01
+AF002,production,92.0,2024-11-01
+AF002,production,92.0,2024-11-01
+AF003,development,85.0,2024-10-01
+AF003,production,88.5,2024-11-01
+AF005,production,96.0,2024-10-01
+AF005,disuse/inactive,95.0,2024-11-01
+AF008,disuse/inactive,91.5,2024-11-01
