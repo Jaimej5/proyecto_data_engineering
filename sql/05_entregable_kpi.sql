@@ -48,18 +48,33 @@ FROM limpios;
 
 
 -- KPI por área (esperado: CIO 2/2, IBO 1/1, IT Risk 1/1)
+-- ── PASO 1: quedarse con los activos válidos ──────────────────────
+-- Equivale a: validos = no rechazados (limpieza_v2.py)
 WITH validos AS (
-    SELECT * FROM calidad WHERE error_calidad = ''
+    SELECT * FROM calidad
+    WHERE error_calidad = ''
 ),
+-- ── PASO 2: añadir el área a cada activo válido ───────────────────
+-- Equivale a: enriquecer(validos, orgs)   (transformacion.py)
 enriquecidos AS (
-    SELECT v.asset, v.score, COALESCE(o.area, '(sin área)') AS area
+    SELECT v.asset,
+           v.score,
+           COALESCE(o.area, '(sin área)') AS area
+           -- OJO: Si un activo no tiene área, en lugar de NULL pone "(sin área)"!!!
     FROM validos AS v
     LEFT JOIN organizaciones AS o ON v.asset = o.asset
-)
+    -- OJO LEFT y no INNER: ningún activo válido debe desaparecer del KPI!!!
+),
+-- ── PASO 3: calcular el KPI por área ──────────────────────────────
+-- Equivale a: kpi_por_area(enriquecidos, umbral)   (transformacion.py)
 SELECT area,
        SUM(CASE WHEN score >= 90 THEN 1 ELSE 0 END) AS numerador,
+       -- Cuántos activos del área cumplen el umbral: es tu columna cumple_score sumada.
        COUNT(*) AS denominador,
+       -- Cuántos activos válidos hay en el área.
        ROUND(100.0 * numerador / denominador, 2) AS kpi
+       -- El porcentaje, con 2 decimales. El 100.0 evita la división entera.
 FROM enriquecidos
 GROUP BY area
+-- Una fila por área: es tu df.groupby("area").
 ORDER BY area
